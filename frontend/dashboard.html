@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Analyzer — Dashboard</title>
+  <meta name="description" content="Your WhatsApp chat analytics dashboard — deep insights into your conversations." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loadingText">Loading your analytics…</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/">
+      <span class="icon">💬</span>
+      ChatAnalyzer
+    </a>
+    <div class="navbar-actions">
+      <span class="date-range" id="navDateRange">—</span>
+      <a href="/" class="btn btn-ghost">⬆️ Upload New</a>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <h1 class="dash-title">Chat Analytics Dashboard</h1>
+          <p class="dash-subtitle" id="dashSubtitle">Group chat analysis</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;" id="headerBadges"></div>
+      </div>
+
+      <!-- ── STAT CARDS ── -->
+      <div class="stats-grid" id="statsGrid">
+        <!-- Injected by JS -->
+        <div class="card stat-card skeleton" style="height:130px"></div>
+        <div class="card stat-card skeleton" style="height:130px"></div>
+        <div class="card stat-card skeleton" style="height:130px"></div>
+        <div class="card stat-card skeleton" style="height:130px"></div>
+        <div class="card stat-card skeleton" style="height:130px"></div>
+        <div class="card stat-card skeleton" style="height:130px"></div>
+      </div>
+
+      <!-- ── ROW 1: Timeline + Leaderboard ── -->
+      <div class="charts-grid">
+        <!-- Timeline Chart -->
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">📈</span>
+            <h3>Message Timeline</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="chart-wrap" style="height:260px">
+            <canvas id="timelineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">🏆</span>
+            <h3>Top Senders</h3>
+            <div class="section-line"></div>
+          </div>
+          <div id="leaderboard" style="max-height:290px; overflow-y:auto;">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 2: Doughnut + Hourly Bar ── -->
+      <div class="charts-row">
+        <!-- Doughnut — who sent what -->
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">🍩</span>
+            <h3>Message Share</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="chart-wrap" style="height:280px">
+            <canvas id="doughnutChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Hourly Bar -->
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">🕐</span>
+            <h3>Activity by Hour</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="chart-wrap" style="height:280px">
+            <canvas id="hourlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 3: Weekday Bar + Monthly Bar ── -->
+      <div class="charts-row">
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">📅</span>
+            <h3>Activity by Weekday</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="chart-wrap" style="height:260px">
+            <canvas id="weekdayChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">📆</span>
+            <h3>Monthly Trend</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="chart-wrap" style="height:260px">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 4: Heatmap ── -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="section-header">
+          <span class="section-icon">🔥</span>
+          <h3>Activity Heatmap — Hour × Day</h3>
+          <div class="section-line"></div>
+        </div>
+        <div id="heatmapContainer" style="overflow-x:auto; padding-bottom:8px;">
+          <!-- Injected by JS -->
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:12px; font-size:0.72rem; color: var(--text-muted);">
+          <span>Low</span>
+          <div id="heatmapLegend" style="display:flex; gap:3px; flex:1; max-width:200px;"></div>
+          <span>High</span>
+        </div>
+      </div>
+
+      <!-- ── ROW 5: Top Emojis + Word Cloud ── -->
+      <div class="charts-row">
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">😄</span>
+            <h3>Top Emojis</h3>
+            <div class="section-line"></div>
+          </div>
+          <div class="emoji-strip" id="emojiStrip">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <span class="section-icon">☁️</span>
+            <h3>Word Cloud</h3>
+            <div class="section-line"></div>
+          </div>
+          <div id="wordcloudWrap" style="min-height:180px; display:flex; align-items:center; justify-content:center;">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 6: Top Words Bar ── -->
+      <div class="card" style="margin-bottom:40px;">
+        <div class="section-header">
+          <span class="section-icon">📝</span>
+          <h3>Most Used Words</h3>
+          <div class="section-line"></div>
+        </div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="wordsChart"></canvas>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </div><!-- /dashboard -->
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

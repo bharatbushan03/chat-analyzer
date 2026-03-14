@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Analyzer — Upload Your Chat</title>
+  <meta name="description" content="Analyze your WhatsApp group chat with beautiful analytics — message stats, word clouds, heatmaps and more." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/">
+      <span class="icon">💬</span>
+      ChatAnalyzer
+    </a>
+    <div class="navbar-actions">
+      <span class="badge">✨ Free &amp; Private</span>
+    </div>
+  </nav>
+
+  <!-- Hero / Upload Section -->
+  <main class="upload-hero">
+    <h1 class="hero-title">
+      WhatsApp Chat Analyzer
+    </h1>
+    <p class="hero-subtitle">
+      Upload your WhatsApp group chat export and get instant insights —
+      timelines, heatmaps, word clouds, emoji stats &amp; more.
+    </p>
+
+    <!-- Drop Zone -->
+    <div class="drop-zone" id="dropZone">
+      <span class="dz-icon">📁</span>
+      <h2>Drop your chat file here</h2>
+      <p>Supports WhatsApp .txt exports — your data stays on your device.</p>
+      <button class="btn btn-primary" id="browseBtn">
+        <span>📂</span> Choose .txt File
+      </button>
+      <input type="file" id="fileInput" class="file-input" accept=".txt" />
+    </div>
+
+    <!-- Progress -->
+    <div class="upload-progress" id="uploadProgress">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">Parsing your chat...</p>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alert alert-error" id="errorAlert"></div>
+    <div class="alert alert-success" id="successAlert"></div>
+
+    <!-- How-to Instructions -->
+    <div class="instructions">
+      <h3>How to export your WhatsApp chat</h3>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p class="step-text">Open the group chat in WhatsApp</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p class="step-text">Tap ⋮ Menu → More → Export Chat</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p class="step-text">Choose <strong>"Without Media"</strong> to get a .txt file</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <p class="step-text">Transfer the .txt to your computer and upload above</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
